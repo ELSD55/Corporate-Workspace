@@ -1,0 +1,457 @@
+/* --- Global Initialization CSS Defaults --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* Master Grid Structure */
+.portal-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- SIDEBAR PANEL CSS --- */
+.sidebar {
+    width: 260px;
+    background-color: #0f172a;
+    color: #fff;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-logo {
+    padding: 0 12px 24px 12px;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 20px;
+}
+
+.sidebar-logo h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-logo h2 span {
+    color: #38bdf8;
+    margin-left: 4px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-links a i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Navigation Animation triggers */
+.nav-links a:hover {
+    color: #fff;
+    background-color: #1e293b;
+    transform: translateX(4px);
+}
+
+.nav-links a.active {
+    color: #fff;
+    background-color: #0284c7;
+}
+
+/* --- MAIN LAYOUT CONTEXT BLOCK --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+    overflow-y: auto;
+}
+
+.top-header {
+    background-color: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.welcome-meta h1 {
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.welcome-meta p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.notification-bell {
+    position: relative;
+    cursor: pointer;
+    font-size: 18px;
+    color: #64748b;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #e2e8f0;
+    color: #475569;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* --- WORKSPACE VIEW CONTROLLER --- */
+.content-body {
+    padding: 40px;
+}
+
+/* FIX: Absolute panel separation */
+.view-panel {
+    display: none !important;
+}
+
+.view-panel.active-view {
+    display: block !important;
+}
+
+.view-panel h2 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.view-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+/* Metric Display Widgets */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.metric-card {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.card-blue .card-icon { background-color: #e0f2fe; color: #0369a1; }
+.card-green .card-icon { background-color: #dcfce7; color: #15803d; }
+.card-purple .card-icon { background-color: #f3e8ff; color: #6b21a8; }
+
+.metric-number {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 2px;
+}
+
+/* Dual Column Split Layout */
+.dashboard-split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-split { grid-template-columns: 1fr; }
+}
+
+.bulletin-section, .shortcuts-section, .card-form {
+    background-color: #fff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.bulletin-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.bulletin-item:last-child { border-bottom: none; }
+
+.bulletin-item h4 {
+    font-size: 14px;
+    color: #1e293b;
+    margin: 8px 0 4px 0;
+}
+
+.bulletin-item p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+.badge-update { background-color: #eff6ff; color: #2563eb; }
+.badge-alert { background-color: #fef2f2; color: #dc2626; }
+
+/* Form Component Layouts */
+.card-form {
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-group select, .form-group textarea, .form-group input {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #fff;
+    outline: none;
+}
+
+.form-group select:focus, .form-group textarea:focus, .form-group input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* Buttons */
+.shortcuts-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shortcut-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+
+.btn-primary { background-color: #0284c7; color: #fff; }
+.btn-primary:hover { background-color: #0369a1; }
+.btn-secondary { background-color: #f1f5f9; color: #334155; }
+.btn-secondary:hover { background-color: #e2e8f0; }
+.shortcut-btn:active { transform: scale(0.98); }
+
+/* Decorative Module Boxes */
+.placeholder-box {
+    text-align: center;
+    align-items: center;
+    padding: 40px;
+}
+.placeholder-icon {
+    font-size: 40px;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+/* Entry Animation Keyframes */
+.fade-in-up {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- NEW INTERACTIVE COMPONENT STYLES --- */
+
+/* Form / History Split Layout Tuning */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.history-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7; /* Blue accent bar indicator */
+    padding: 12px 16px;
+    border-radius: 6px;
+}
+
+.history-card h5 {
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.history-card p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.empty-state {
+    font-size: 13px;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+/* --- CORPORATE SYSTEM TABLES --- */
+.table-container {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-top: 24px;
+}
+
+.table-container h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.corporate-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.corporate-table th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.corporate-table td {
+    padding: 14px 16px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.corporate-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Status Badges within Grid Rows */
+.status-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.status-pill.pending { background-color: #fef3c7; color: #d97706; }
+.status-pill.verified { background-color: #dcfce7; color: #16a34a; }

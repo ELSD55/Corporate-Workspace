@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate HR Portal</title>
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="portal-container">
+        
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <h2>Corporate<span>Workspace</span></h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" data-page="welcome"><i class="fa-solid fa-house"></i> <span>Welcome Page</span></a></li>
+                <li><a href="#" class="nav-item" data-page="requests"><i class="fa-solid fa-code-pull-request"></i> <span>Requests</span></a></li>
+                <li><a href="#" class="nav-item" data-page="report"><i class="fa-solid fa-chart-line"></i> <span>Report</span></a></li>
+                <li><a href="#" class="nav-item" data-page="resignation"><i class="fa-solid fa-user-xmark"></i> <span>Resignation</span></a></li>
+                <li><a href="#" class="nav-item" data-page="reference"><i class="fa-solid fa-file-invoice"></i> <span>Reference</span></a></li>
+                <li><a href="#" class="nav-item" data-page="career"><i class="fa-solid fa-briefcase"></i> <span>Career</span></a></li>
+                <li><a href="#" class="nav-item" data-page="email"><i class="fa-solid fa-envelope"></i> <span>Email</span></a></li>
+                <li><a href="#" class="nav-item" data-page="info"><i class="fa-solid fa-circle-info"></i> <span>Info</span></a></li>
+                <li><a href="#" class="nav-item" data-page="suggestion"><i class="fa-solid fa-lightbulb"></i> <span>Suggestion</span></a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            
+            <header class="top-header">
+                <div class="welcome-meta">
+                    <h1 id="dynamic-greeting">Welcome Back</h1>
+                    <p class="current-date" id="live-date">Loading profile data...</p>
+                </div>
+                <div class="header-actions">
+                    <div class="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <div id="page-content" class="content-body">
+                
+                <div id="welcome" class="view-panel active-view fade-in-up">
+                    <div class="metrics-grid">
+                        <div class="metric-card card-blue">
+                            <div class="card-icon"><i class="fa-solid fa-file-signature"></i></div>
+                            <div class="card-data">
+                                <h3>Pending Requests</h3>
+                                <p class="metric-number">2</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-card card-green">
+                            <div class="card-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                            <div class="card-data">
+                                <h3>Reports Submitted</h3>
+                                <p class="metric-number">14</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-card card-purple">
+                            <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                            <div class="card-data">
+                                <h3>Open Positions</h3>
+                                <p class="metric-number">5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-split">
+                        <div class="bulletin-section">
+                            <h2><i class="fa-solid fa-bullhorn"></i> Company Announcements</h2>
+                            <div class="bulletin-item">
+                                <span class="badge badge-update">System Update</span>
+                                <h4>Unified HR System Integration</h4>
+                                <p>The manual task list has been successfully upgraded into a comprehensive business management system layer.</p>
+                            </div>
+                            <div class="bulletin-item">
+                                <span class="badge badge-alert">Deadline</span>
+                                <h4>Quarterly Performance Logs</h4>
+                                <p>Please finalize all shift logs within the "Report" view before the upcoming maintenance audit layout.</p>
+                            </div>
+                        </div>
+
+                        <div class="shortcuts-section">
+                            <h2>Quick Actions</h2>
+                            <button class="shortcut-btn btn-primary" onclick="switchView('requests')"><i class="fa-solid fa-plus"></i> New Request</button>
+                            <button class="shortcut-btn btn-primary" onclick="switchView('report')"><i class="fa-solid fa-pen-to-square"></i> File Daily Report</button>
+                            <button class="shortcut-btn btn-secondary" onclick="switchView('suggestion')"><i class="fa-solid fa-lightbulb"></i> Submit Suggestion</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="requests" class="view-panel fade-in-up">
+    <h2><i class="fa-solid fa-code-pull-request"></i> Submit Corporate Request</h2>
+    <p class="view-subtitle">Use this interactive workspace module to request leave clearances, gear allocations, or technical provisions.</p>
+    
+    <div class="dashboard-split">
+        <form id="request-form" class="card-form">
+            <div class="form-group">
+                <label for="req-type">Request Type</label>
+                <select id="req-type" required>
+                    <option value="Annual/Sick Leave">Annual/Sick Leave Approval</option>
+                    <option value="Hardware Provisioning">Hardware/Access Provisioning</option>
+                    <option value="Document Request">Document/Salary Certificate Request</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="req-desc">Description & Reason</label>
+                <textarea id="req-desc" rows="4" placeholder="Provide precise specifications here..." required></textarea>
+            </div>
+            <button type="submit" class="shortcut-btn btn-primary" style="width: auto;"><i class="fa-solid fa-paper-plane"></i> Submit Request Ticket</button>
+        </form>
+
+        <div class="bulletin-section">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> Track Active Tickets</h2>
+            <div id="requests-log-container" class="history-list">
+                <p class="empty-state">No active requests logged during this session.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="report" class="view-panel fade-in-up">
+    <h2><i class="fa-solid fa-chart-line"></i> Performance & Shift Reports</h2>
+    <p class="view-subtitle">File daily run sheets, performance indicators, or flag operational issues to branch administration.</p>
+    
+    <div class="report-workspace">
+        <form id="report-form" class="card-form" style="max-width: 100%; margin-bottom: 24px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label for="rep-date">Shift Execution Date</label>
+                    <input type="date" id="rep-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="rep-hours">Shift Duration (Hours)</label>
+                    <input type="number" id="rep-hours" min="1" max="24" placeholder="e.g., 8" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="rep-text">Key Accomplishments / Metrics Achieved</label>
+                <textarea id="rep-text" rows="3" placeholder="Detail tasks completed, logs parsed, or sales closed..." required></textarea>
+            </div>
+            <button type="submit" class="shortcut-btn btn-primary" style="width: auto;"><i class="fa-solid fa-check"></i> Submit Official Log</button>
+        </form>
+
+        <div class="table-container">
+            <h3><i class="fa-solid fa-database"></i> Submitted Performance Logs</h3>
+            <table class="corporate-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Hours Logged</th>
+                        <th>Accomplishments Summary</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="report-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+                <div id="resignation" class="view-panel fade-in-up">
+                    <h2><i class="fa-solid fa-user-xmark"></i> Offboarding & Resignation</h2>
+                    <p class="view-subtitle">Formal and secure channels for initiating company offboarding tracks.</p>
+                    <div class="card-form placeholder-box">
+                        <i class="fa-solid fa-shield-halved placeholder-icon"></i>
+                        <p>Notice profile status verification is secure. Click to begin formal asset tracking and offboarding procedures.</p>
+                        <button class="shortcut-btn btn-secondary" style="width: auto; color: #dc2626;">File Resignation File</button>
+                    </div>
+                </div>
+
+                <div id="reference" class="view-panel fade-in-up">
+                    <h2><i class="fa-solid fa-file-invoice"></i> Employment Reference Letters</h2>
+                    <p class="view-subtitle">Generate background verification and company endorsement requests.</p>
+                </div>
+
+                <div id="career" class="view-panel fade-in-up">
+                    <h2><i class="fa-solid fa-briefcase"></i> Internal Careers & Open Positions</h2>
+                    <p class="view-subtitle">Track performance advancement routes or internal departmental vacancies.</p>
+                </div>
+
+                <div id="email" class="view-panel fade-in-up">
+                    <h2><i class="fa-solid fa-envelope"></i> Internal Corporate Mailroom</h2>
+                    <p class="view-subtitle">Secure systemic communication endpoints and notification chains.</p>
+                </div>
+
+                <div id="info" class="view-panel fade-in-up">
+                    <h2><i class="fa-solid fa-circle-info"></i> Company Information & Directory</h2>
+                    <p class="view-subtitle">Access organizational matrices, policy documentation, and administrative protocols.</p>
+                </div>
+
+                <div id="suggestion" class="view-panel fade-in-up">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Digital Suggestion Box</h2>
+                    <p class="view-subtitle">Anonymously pitch structural updates, layout fixes, or workspace optimization concepts.</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
